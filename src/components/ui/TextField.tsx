@@ -25,7 +25,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
   return (
     <div className={cn("flex flex-col", containerClassName)}>
       {(label || labelAction) && (
-        <div className={cn("flex items-center justify-between", size === "lg" ? "mb-3" : "mb-1.5")}>
+        <div className={cn("flex items-center justify-between", size === "lg" ? "mb-6" : "mb-1.5")}>
           {label ? (
             <label
               htmlFor={inputId}
