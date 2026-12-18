@@ -29,7 +29,7 @@ export default {
         },
         disabled: "#E5E5E8",
         brand: {
-          DEFAULT: "#5B2EFF", // creator website purple (sampled from 3f PRO-002 CTA)
+          DEFAULT: "#592EFF", // Figma Action/Primary (3f PRO-002, 3g)
           dark: "#4A1FEB",
           soft: "#EFEBFF",
         },

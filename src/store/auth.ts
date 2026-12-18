@@ -40,7 +40,7 @@ export const useAuth = create<AuthState>()(
       isNewUser: false,
       signedIn: false,
       profile: emptyProfile,
-      website: { color: "#5B2EFF", font: "Inter" },
+      website: { color: "#592EFF", font: "Geist" },
       setMethod: (method) => set({ method }),
       setEmail: (email, isNewUser) => set({ email, isNewUser, method: "email" }),
       setPhone: (phone) => set({ phone, method: "phone" }),

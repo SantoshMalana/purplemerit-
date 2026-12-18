@@ -9,6 +9,7 @@ import ResetPassword from "@/pages/auth/ResetPassword";
 import CheckInbox from "@/pages/auth/CheckInbox";
 import VerifyCode from "@/pages/auth/VerifyCode";
 import Profile from "@/pages/onboarding/Profile";
+import Website from "@/pages/onboarding/Website";
 
 function Placeholder({ title }: { title: string }) {
   return (
@@ -30,6 +31,7 @@ export default function App() {
         <Route path={routes.checkInbox} element={<CheckInbox />} />
         <Route path={routes.otp} element={<VerifyCode />} />
         <Route path={routes.profile} element={<Profile />} />
+        <Route path={routes.website} element={<Website />} />
         <Route path={routes.bookings} element={<Placeholder title="Bookings" />} />
         <Route path="*" element={<Navigate to={routes.landing} replace />} />
       </Routes>
