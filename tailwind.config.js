@@ -62,8 +62,8 @@ export default {
         },
         "slide-in": { from: { transform: "translateX(100%)" }, to: { transform: "translateX(0)" } },
         "toast-in": {
-          from: { opacity: "0", transform: "translate(-50%, 12px)" },
-          to: { opacity: "1", transform: "translate(-50%, 0)" },
+          from: { opacity: "0", transform: "translateY(12px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
         },
       },
       animation: {
