@@ -10,8 +10,9 @@ import { useAuth } from "@/store/auth";
 
 /** Formats raw input as "+91 98765 43210" while typing. */
 function maskPhone(raw: string) {
-  let d = raw.replace(/\D/g, "");
-  if (d.startsWith("91") && d.length > 10) d = d.slice(2);
+  // drop our own "+91" prefix before reading digits, otherwise "91" leaks into the number
+  let d = raw.trim().replace(/^\+91/, "").replace(/\D/g, "");
+  if (d.length > 10 && d.startsWith("91")) d = d.slice(2);
   d = d.slice(0, 10);
   if (!d) return "";
   return `+91 ${d.slice(0, 5)}${d.length > 5 ? " " + d.slice(5) : ""}`;
