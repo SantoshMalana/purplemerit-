@@ -97,11 +97,12 @@ export default function Profile() {
   };
 
   // Button colour follows the Figma states: empty → disabled, photo error → slate, username error → ink, ready → brand.
+  // Purple only when everything is ready (PRO-002); filled but no photo stays neutral until submit.
   const btnTone = !filled
     ? "bg-disabled text-faint cursor-not-allowed"
     : photoError
       ? "bg-[#8A8A92] text-white"
-      : usernameError
+      : usernameError || !photo
         ? "bg-ink text-white hover:bg-ink-soft"
         : "bg-brand text-white hover:bg-brand-dark";
 

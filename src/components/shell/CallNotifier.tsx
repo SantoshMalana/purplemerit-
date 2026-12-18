@@ -24,8 +24,9 @@ export function CallNotifier() {
     () => upcoming.filter((u) => ["joinable", "live"].includes(callPhase(u, now))).sort((a, b) => a.start - b.start)[0],
     [upcoming, now],
   );
-  // The bookings page shows these states inline (C48 / C50), so the floating card is for every other page.
-  if (!next || pathname.startsWith("/call/") || pathname === "/bookings") return null;
+  // Bookings pages show these states inline (C48 / C50) and keep their header actions clear,
+  // so the floating card is for every other page.
+  if (!next || pathname.startsWith("/call/") || pathname.startsWith("/bookings")) return null;
 
   const phase = callPhase(next, now);
   const key = `${next.id}:${phase}`;
