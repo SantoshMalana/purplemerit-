@@ -7,6 +7,7 @@ import Password from "@/pages/auth/Password";
 import CreatePassword from "@/pages/auth/CreatePassword";
 import ResetPassword from "@/pages/auth/ResetPassword";
 import CheckInbox from "@/pages/auth/CheckInbox";
+import VerifyCode from "@/pages/auth/VerifyCode";
 
 function Placeholder({ title }: { title: string }) {
   return (
@@ -26,7 +27,7 @@ export default function App() {
         <Route path={routes.createPassword} element={<CreatePassword />} />
         <Route path={routes.forgot} element={<ResetPassword />} />
         <Route path={routes.checkInbox} element={<CheckInbox />} />
-        <Route path={routes.otp} element={<Placeholder title="Verify code" />} />
+        <Route path={routes.otp} element={<VerifyCode />} />
         <Route path={routes.profile} element={<Placeholder title="Profile" />} />
         <Route path={routes.bookings} element={<Placeholder title="Bookings" />} />
         <Route path="*" element={<Navigate to={routes.landing} replace />} />
