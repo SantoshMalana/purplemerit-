@@ -12,15 +12,9 @@ import Profile from "@/pages/onboarding/Profile";
 import Website from "@/pages/onboarding/Website";
 import Bookings from "@/pages/dashboard/Bookings";
 import Home from "@/pages/dashboard/Home";
+import Availability from "@/pages/dashboard/Availability";
 import CallLobby from "@/pages/dashboard/CallLobby";
 
-function Placeholder({ title }: { title: string }) {
-  return (
-    <div className="grid min-h-full place-items-center bg-surface-page">
-      <p className="text-sm text-subtle">{title} — coming in a later phase</p>
-    </div>
-  );
-}
 
 export default function App() {
   return (
@@ -38,7 +32,7 @@ export default function App() {
         <Route path={routes.bookings} element={<Bookings />} />
         <Route path={routes.home} element={<Home />} />
         <Route path="/call/:id" element={<CallLobby />} />
-        <Route path={routes.availability} element={<Placeholder title="Availability & pricing" />} />
+        <Route path={routes.availability} element={<Availability />} />
         <Route path="*" element={<Navigate to={routes.landing} replace />} />
       </Routes>
       <Toaster />

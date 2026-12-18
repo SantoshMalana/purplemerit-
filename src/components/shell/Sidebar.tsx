@@ -18,6 +18,7 @@ import { Avatar, Popover, toast } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { routes } from "@/lib/routes";
 import { useAuth } from "@/store/auth";
+import { useNavGuard } from "@/lib/navGuard";
 
 type Item = { label: string; icon: typeof Home; to?: string; badge?: number };
 
@@ -70,7 +71,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
         <p className="px-1 text-[10px] font-medium uppercase tracking-[0.06em] text-muted">Your website</p>
         <button
           type="button"
-          onClick={() => nav(routes.website)}
+          onClick={() => useNavGuard.getState().attempt(() => nav(routes.website)) && nav(routes.website)}
           className="mt-2 flex h-11 w-full items-center gap-2 rounded-[10px] border border-line bg-white px-2 text-left transition-colors hover:border-[#C9C7CF]"
         >
           <Avatar name={name} src={profile.photo} size={26} />
@@ -90,7 +91,11 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                     <NavLink
                       to={to}
                       end={to === routes.home}
-                      onClick={onNavigate}
+                      onClick={(e) => {
+                        // respect unsaved-changes guards (C41)
+                        if (!useNavGuard.getState().attempt(() => nav(to))) e.preventDefault();
+                        onNavigate?.();
+                      }}
                       className={({ isActive }) =>
                         cn(
                           itemCls,
