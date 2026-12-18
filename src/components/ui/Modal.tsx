@@ -34,7 +34,7 @@ export function Modal({ open, onClose, children, className, labelledBy, showClos
   return createPortal(
     <div className="fixed inset-0 z-50 grid place-items-center p-4">
       <div
-        className={cn("absolute inset-0 animate-fade-in", dim === "dark" ? "bg-black/40" : "bg-white/60")}
+        className={cn("absolute inset-0 animate-fade-in", dim === "dark" ? "bg-[#18171D]/25" : "bg-white/60")}
         onClick={onClose}
         aria-hidden
       />
