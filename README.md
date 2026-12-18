@@ -2,7 +2,7 @@
 
 A pixel-focused React implementation of the PurpleMerit Figma assignment: creator **registration / login** (screens 3a–3g with every fallback state) and the **Bookings** product (C0–C51b, availability & pricing).
 
-- **Live demo:** _add your Vercel URL here_
+- **Live demo:** https://purplemerit-one.vercel.app
 - **Figma:** https://www.figma.com/design/YdyFaMZAga19l4V4gWkBpF/Assignment
 
 ## Quick start
