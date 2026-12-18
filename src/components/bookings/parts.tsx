@@ -18,6 +18,7 @@ import { Avatar, Popover, toast } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import { routes } from "@/lib/routes";
 import { dayTile, fmtDayComma, fmtIn, fmtRange, fmtTime, isToday } from "@/lib/time";
+import { callPhase, minutesSince, minutesUntil } from "@/lib/callState";
 import { inr, type CallRequest, type CallType, type UpcomingCall } from "@/store/bookings";
 
 export const TypeIcon = ({ type, className = "h-3.5 w-3.5" }: { type: CallType; className?: string }) =>
@@ -172,6 +173,8 @@ export function UpcomingRow({
   onCancel: () => void;
 }) {
   const [menu, setMenu] = useState(false);
+  const nav = useNavigate();
+  const phase = callPhase(u, now);
   const tile = dayTile(u.start, now);
   const today = isToday(u.start, now);
   return (
@@ -196,10 +199,36 @@ export function UpcomingRow({
           {inr(u.price)}
         </p>
       </div>
-      {today ? (
+      {phase === "live" ? (
+        <span className="flex items-center gap-2">
+          <span className="hidden h-[22px] items-center gap-1 rounded-full bg-danger-soft px-2 text-[11px] font-semibold text-danger sm:inline-flex">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-danger" /> Live
+          </span>
+          <button
+            type="button"
+            onClick={() => nav(`/call/${u.id}`)}
+            className="flex h-8 items-center gap-1.5 rounded-field bg-[#E5484D] px-3 text-[12px] font-semibold text-white hover:bg-danger"
+          >
+            <Video className="h-3.5 w-3.5" /> Join now
+          </button>
+        </span>
+      ) : phase === "joinable" ? (
+        <span className="flex items-center gap-2">
+          <span className="hidden h-[22px] items-center gap-1 rounded-full bg-success-soft px-2 text-[11px] font-medium text-success sm:inline-flex">
+            <Clock className="h-3 w-3" /> Starts in {minutesUntil(u, now)} min
+          </span>
+          <button
+            type="button"
+            onClick={() => nav(`/call/${u.id}`)}
+            className="flex h-8 items-center gap-1.5 rounded-field bg-ink px-3 text-[12px] font-semibold text-white hover:bg-ink-soft"
+          >
+            <Video className="h-3.5 w-3.5" /> Join
+          </button>
+        </span>
+      ) : today ? (
         <span className="hidden items-center gap-1.5 text-[12px] text-ink sm:flex">
           <Clock className="h-3.5 w-3.5 text-muted" strokeWidth={1.75} />
-          {u.start - now > 0 ? `Starts in ${fmtIn(u.start - now)}` : "Live now"}
+          Starts in {fmtIn(u.start - now)}
         </span>
       ) : (
         <button
@@ -257,13 +286,22 @@ export function NextCallCard({ u, now }: { u?: UpcomingCall; now: number }) {
         <p className="mt-4 text-[14px] text-white/80">No calls scheduled yet. Accepted requests show up here.</p>
       </div>
     );
-  const diff = u.start - now;
-  const joinable = diff <= 10 * 60_000;
+  const phase = callPhase(u, now);
+  const first = u.name.split(" ")[0];
+  const live = phase === "live";
   return (
     <div className="rounded-2xl bg-ink p-4 text-white">
       <div className="flex items-center justify-between">
-        <span className="rounded-md bg-white/10 px-2 py-1 text-[11px] text-white/80">Next call</span>
-        <span className="text-[12px] text-white/80">{diff > 0 ? `in ${fmtIn(diff)}` : "Live now"}</span>
+        {live ? (
+          <span className="flex items-center gap-1.5 rounded-md bg-[#E5484D]/20 px-2 py-1 text-[11px] font-medium text-[#FF8A8D]">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#FF6369]" /> Live now
+          </span>
+        ) : (
+          <span className="rounded-md bg-white/10 px-2 py-1 text-[11px] text-white/80">Next call</span>
+        )}
+        <span className="text-[12px] text-white/80">
+          {live ? `Started ${minutesSince(u, now) || "<1"} min ago` : phase === "joinable" ? `in ${minutesUntil(u, now)} min` : `in ${fmtIn(u.start - now)}`}
+        </span>
       </div>
       <div className="mt-3 flex items-center gap-2.5">
         <Avatar name={u.name} size={32} tone="dark" />
@@ -276,16 +314,26 @@ export function NextCallCard({ u, now }: { u?: UpcomingCall; now: number }) {
       </div>
       <button
         type="button"
-        disabled={!joinable}
+        disabled={phase === "scheduled"}
         onClick={() => nav(`/call/${u.id}`)}
         className={cn(
           "mt-4 h-9 w-full rounded-field text-[13px] font-semibold transition-colors",
-          joinable ? "bg-white text-ink hover:bg-white/90" : "cursor-not-allowed bg-white/10 text-white/80",
+          live
+            ? "bg-[#E5484D] text-white hover:bg-danger"
+            : phase === "joinable"
+              ? "bg-white text-ink hover:bg-white/90"
+              : "cursor-not-allowed bg-white/10 text-white/80",
         )}
       >
-        {joinable ? "Join call" : `Opens at ${fmtTime(u.start - 10 * 60_000)}`}
+        {live ? "Join now" : phase === "joinable" ? "Join call" : `Opens at ${fmtTime(u.start - 10 * 60_000)}`}
       </button>
-      <p className="mt-3 text-[11px] text-white/50">You can join 10 minutes before the call.</p>
+      <p className="mt-3 text-[11px] text-white/50">
+        {live
+          ? `${first} is waiting for you.`
+          : phase === "joinable"
+            ? `Check your camera and mic in the lobby before ${first} joins.`
+            : "You can join 10 minutes before the call."}
+      </p>
     </div>
   );
 }

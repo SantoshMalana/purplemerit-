@@ -4,6 +4,8 @@ import { Menu, X } from "lucide-react";
 import { routes } from "@/lib/routes";
 import { useAuth } from "@/store/auth";
 import { Sidebar } from "./Sidebar";
+import { CallNotifier } from "./CallNotifier";
+import { DemoControls } from "./DemoControls";
 
 /** Dashboard frame: fixed 266px sidebar + scrolling main (padding 40/40/48/40, gap 20). */
 export function AppShell({ children }: { children: ReactNode }) {
@@ -35,6 +37,8 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
         <main className="scrollbar-thin min-h-0 flex-1 overflow-y-auto">{children}</main>
       </div>
+      <CallNotifier />
+      <DemoControls />
     </div>
   );
 }

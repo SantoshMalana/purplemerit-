@@ -44,6 +44,8 @@ interface BookingsState {
   decline: (id: string) => CallRequest | undefined;
   undoDecline: () => void;
   cancelUpcoming: (id: string) => void;
+  /** Demo helper: moves the next upcoming call so it starts `minutesFromNow` from now. */
+  shiftNextCall: (minutesFromNow: number) => void;
   reset: () => void;
 }
 
@@ -139,6 +141,15 @@ export const useBookings = create<BookingsState>()(
         });
       },
       cancelUpcoming: (id) => set((s) => ({ upcoming: s.upcoming.filter((u) => u.id !== id) })),
+      shiftNextCall: (minutesFromNow) =>
+        set((s) => {
+          const now = Date.now();
+          const live = s.upcoming.filter((u) => u.start + u.duration * MIN > now).sort((a, b) => a.start - b.start);
+          const target = live[0] ?? s.upcoming[0];
+          if (!target) return {};
+          const start = now + minutesFromNow * MIN;
+          return { upcoming: s.upcoming.map((u) => (u.id === target.id ? { ...u, start } : u)).sort((a, b) => a.start - b.start) };
+        }),
       reset: () => set({ ...seedData(), seededAt: Date.now(), lastDeclined: null }),
     }),
     { name: "ca.bookings" },
