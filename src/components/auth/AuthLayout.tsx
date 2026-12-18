@@ -9,10 +9,9 @@ export function AuthLayout({ children }: { children: ReactNode }) {
   return (
     <div className="relative min-h-full overflow-hidden">
       <div aria-hidden className="pointer-events-none fixed inset-0 select-none overflow-hidden">
-        <div className="blur-[1.5px]">
-          <LandingContent interactive={false} />
-        </div>
-        <div className="absolute inset-0 bg-white/[0.72]" />
+        <LandingContent interactive={false} />
+        {/* Figma "Desktop - 2" overlay: #FFFFFF @ 50% + background blur 18.6 */}
+        <div className="absolute inset-0 z-20 bg-white/50 backdrop-blur-[9.3px]" />
       </div>
       <div className="relative flex min-h-screen items-center justify-center px-4 py-10">{children}</div>
     </div>

@@ -29,8 +29,8 @@ export default {
         },
         disabled: "#E5E5E8",
         brand: {
-          DEFAULT: "#5B3DF5", // creator website purple
-          dark: "#4A2FE0",
+          DEFAULT: "#5B2EFF", // creator website purple (sampled from 3f PRO-002 CTA)
+          dark: "#4A1FEB",
           soft: "#EFEBFF",
         },
         danger: {
