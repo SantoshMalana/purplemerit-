@@ -15,7 +15,7 @@ export const PasswordField = forwardRef<HTMLInputElement, Omit<TextFieldProps, "
           <button
             type="button"
             onClick={() => setVisible((v) => !v)}
-            className="ml-2 grid h-8 w-8 shrink-0 place-items-center rounded-md text-muted hover:bg-surface-sunken"
+            className="ml-2 grid h-8 w-8 shrink-0 place-items-center rounded-md text-ink hover:bg-surface-sunken"
             aria-label={visible ? "Hide password" : "Show password"}
           >
             <Icon className="h-[18px] w-[18px]" strokeWidth={1.75} />

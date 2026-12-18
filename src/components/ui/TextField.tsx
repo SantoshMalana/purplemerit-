@@ -53,7 +53,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
           aria-invalid={!!error}
           aria-describedby={describedBy}
           className={cn(
-            "h-full w-full min-w-0 bg-transparent text-ink outline-none placeholder:text-subtle",
+            "h-full w-full min-w-0 bg-transparent text-ink outline-none placeholder:text-[#8E8D94]",
             size === "lg" ? "text-base" : "text-[14px]",
             className,
           )}
@@ -62,12 +62,12 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
         {trailing}
       </div>
       {error ? (
-        <p id={`${inputId}-error`} role="alert" className="mt-3 flex items-center gap-1.5 text-[13px] text-danger">
+        <p id={`${inputId}-error`} role="alert" className="mt-3 flex items-center gap-1.5 font-inter text-xs leading-none text-danger">
           <AlertTriangle className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
           {error}
         </p>
       ) : hint ? (
-        <p id={`${inputId}-hint`} className="mt-2.5 text-[13px] text-subtle">
+        <p id={`${inputId}-hint`} className="mt-3 text-[13px] leading-4 text-muted">
           {hint}
         </p>
       ) : null}

@@ -3,6 +3,10 @@ import { routes } from "@/lib/routes";
 import { Toaster } from "@/components/ui";
 import Landing from "@/pages/Landing";
 import SignIn from "@/pages/auth/SignIn";
+import Password from "@/pages/auth/Password";
+import CreatePassword from "@/pages/auth/CreatePassword";
+import ResetPassword from "@/pages/auth/ResetPassword";
+import CheckInbox from "@/pages/auth/CheckInbox";
 
 function Placeholder({ title }: { title: string }) {
   return (
@@ -18,8 +22,10 @@ export default function App() {
       <Routes>
         <Route path={routes.landing} element={<Landing />} />
         <Route path={routes.auth} element={<SignIn />} />
-        <Route path={routes.password} element={<Placeholder title="Password" />} />
-        <Route path={routes.createPassword} element={<Placeholder title="Create password" />} />
+        <Route path={routes.password} element={<Password />} />
+        <Route path={routes.createPassword} element={<CreatePassword />} />
+        <Route path={routes.forgot} element={<ResetPassword />} />
+        <Route path={routes.checkInbox} element={<CheckInbox />} />
         <Route path={routes.otp} element={<Placeholder title="Verify code" />} />
         <Route path={routes.profile} element={<Placeholder title="Profile" />} />
         <Route path={routes.bookings} element={<Placeholder title="Bookings" />} />

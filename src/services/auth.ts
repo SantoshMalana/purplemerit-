@@ -4,7 +4,7 @@ import { ApiError, delay, readJSON, writeJSON } from "./mock";
  * Mock auth API. Demo rules (also listed in the README):
  *  - aanya@example.com is an existing account (password: Creator@123) → password screen
  *  - any other valid email is new → create-password screen
- *  - password "wrong123" (or anything not matching) → "Incorrect password"
+ *  - any other password → "Incorrect password" error
  *  - OTP 000000 → "Incorrect code", any other 6 digits verify
  */
 
@@ -55,13 +55,13 @@ export function passwordStrength(pw: string) {
     symbol: /[^a-zA-Z0-9]/.test(pw),
   };
   const score = Object.values(checks).filter(Boolean).length;
-  return { checks, score, strong: checks.length && checks.letter && checks.number };
+  return { checks, score, strong: checks.length && checks.letter && checks.number && checks.symbol };
 }
 
 export async function createAccount(email: string, password: string) {
   await delay(800);
   if (!passwordStrength(password).strong) {
-    throw new ApiError("weak_password", "Password is too weak. Use at least 8 characters with letters and numbers.");
+    throw new ApiError("weak_password", "Password must be 8+ characters and include a letter, a number, and a symbol.");
   }
   const extra = readJSON<Record<string, string>>(ACCOUNTS_KEY, {});
   extra[email.trim().toLowerCase()] = password;

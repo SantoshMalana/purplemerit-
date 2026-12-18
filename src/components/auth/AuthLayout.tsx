@@ -24,7 +24,7 @@ export function AuthCard({ children, className, width = 560 }: { children: React
     <section
       style={{ maxWidth: width }}
       className={cn(
-        "w-full animate-fade-in rounded-card border border-[#EBEBEB] bg-white px-6 py-10 shadow-card sm:px-12 sm:py-12",
+        "w-full animate-fade-in rounded-card border border-line bg-white px-6 py-10 shadow-card sm:px-12 sm:py-12",
         className,
       )}
     >
@@ -35,7 +35,7 @@ export function AuthCard({ children, className, width = 560 }: { children: React
 
 /** Full-bleed divider + social area at the bottom of the card. */
 export function AuthCardFooter({ children }: { children: ReactNode }) {
-  return <div className="-mx-6 mt-8 border-t border-[#EBEBEB] px-6 pt-8 sm:-mx-12 sm:px-12">{children}</div>;
+  return <div className="-mx-6 mt-8 border-t border-line px-6 pt-8 sm:-mx-12 sm:px-12">{children}</div>;
 }
 
 export function LogoMark({ size = 72 }: { size?: number }) {
@@ -46,8 +46,8 @@ export function AuthHeader({ title, subtitle, logo = true }: { title: ReactNode;
   return (
     <header className="text-center">
       {logo && <LogoMark />}
-      <h1 className={cn("text-[20px] font-semibold leading-6 text-[#1B1A20]", logo && "mt-6")}>{title}</h1>
-      {subtitle && <p className="mt-2 text-base leading-6 text-[#545456]">{subtitle}</p>}
+      <h1 className={cn("text-[20px] font-medium leading-7 text-primary", logo && "mt-6")}>{title}</h1>
+      {subtitle && <p className="mt-1 text-base leading-6 text-muted">{subtitle}</p>}
     </header>
   );
 }

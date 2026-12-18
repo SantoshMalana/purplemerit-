@@ -18,7 +18,7 @@ function maskPhone(raw: string) {
 }
 
 const switchCls =
-  "inline-flex items-center gap-1.5 text-base font-medium text-[#4F4E53] transition-colors hover:text-ink";
+  "inline-flex items-center gap-1.5 text-base font-medium text-muted transition-colors hover:text-ink";
 
 /** 3a — Sign In or Sign Up (email: ACC-001, phone: ACC-001a) + invalid email fallback. */
 export default function SignIn() {

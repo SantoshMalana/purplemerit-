@@ -6,7 +6,7 @@ import { delay } from "@/services/mock";
 import { useAuth } from "@/store/auth";
 
 const btn =
-  "flex h-[42px] w-full items-center justify-center gap-2.5 rounded-field border border-[#EDEDED] bg-[#FAFAF8] text-base font-medium text-[#1B1A20] transition-colors hover:bg-[#F2F2F0] disabled:opacity-60";
+  "flex h-[42px] w-full items-center justify-center gap-2.5 rounded-field border border-[#EDEDED] bg-[#FAFAF8] text-base font-medium text-ink transition-colors hover:bg-[#F2F2F0] disabled:opacity-60";
 
 /** "Sign in with Google / Apple" — mocked OAuth: signs in as a new creator and continues onboarding. */
 export function SocialButtons() {

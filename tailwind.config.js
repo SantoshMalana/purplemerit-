@@ -5,33 +5,36 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+        sans: ["Geist", "Inter", "ui-sans-serif", "system-ui", "sans-serif"], // Figma: Font/Family = Geist
+        inter: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       colors: {
         ink: {
-          DEFAULT: "#18181B", // headings, primary buttons
-          soft: "#27272A",
+          DEFAULT: "#18171D", // primary button, strong text
+          soft: "#2A2930",
         },
-        muted: "#52525B", // body / subtitles
+        primary: "#353241", // Text/Primary (headings)
+        muted: "#5F5F69", // Text/Secondary (body / subtitles)
         subtle: "#71717A", // placeholders, hints
-        faint: "#A1A1AA", // disabled text
+        faint: "#A6A6AD", // disabled label
         line: {
-          DEFAULT: "#E4E4E7", // input + card borders
+          DEFAULT: "#E2E0E6", // Border/Default
           soft: "#EDEDED",
         },
         surface: {
           DEFAULT: "#FAFAFA", // secondary buttons, chips
           page: "#F7F7F7", // lo-fi landing background
           sunken: "#F4F4F5",
+          base: "#F1F0EC", // Surface/Base (email chip)
         },
-        disabled: "#E4E4E7",
+        disabled: "#E5E5E8",
         brand: {
           DEFAULT: "#5B3DF5", // creator website purple
           dark: "#4A2FE0",
           soft: "#EFEBFF",
         },
         danger: {
-          DEFAULT: "#DC2626",
+          DEFAULT: "#DB332E",
           soft: "#FEF2F2",
           line: "#FCA5A5",
         },
@@ -50,7 +53,7 @@ export default {
         field: "8px",
       },
       boxShadow: {
-        card: "0 1px 2px rgba(16,24,40,0.04), 0 12px 32px -8px rgba(16,24,40,0.10)",
+        card: "0 4px 12px 0 rgba(0,0,0,0.08)", // Elevation/MD
         pop: "0 8px 24px -4px rgba(16,24,40,0.12), 0 2px 6px rgba(16,24,40,0.06)",
         panel: "-12px 0 32px -8px rgba(16,24,40,0.12)",
       },
